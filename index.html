@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customer Groups</title>
+  <style>
+    :root { font-family: system-ui, sans-serif; color: #182230; background: #f5f7fa; }
+    body { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+    h1 { margin-bottom: 6px; }
+    p { color: #52606d; }
+    table { width: 100%; border-collapse: collapse; background: white; box-shadow: 0 2px 8px #dfe4ea; }
+    th, td { padding: 12px; text-align: left; border-bottom: 1px solid #e5e9ef; }
+    th { background: #edf2f7; }
+    .error { color: #b42318; }
+  </style>
+</head>
+<body>
+  <h1>Customer Groups</h1>
+  <p>Customer segmentation summary</p>
+  <div id="status" role="status">Loading customer data...</div>
+  <table id="customers" hidden>
+    <thead><tr><th>Customer</th><th>Orders</th><th>Total spent</th><th>Days since last order</th><th>Group</th></tr></thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    fetch('./customer_groups.csv')
+      .then(response => {
+        if (!response.ok) throw new Error(`Could not load data (${response.status})`);
+        return response.text();
+      })
+      .then(csv => {
+        const rows = csv.trim().split(/\r?\n/).map(line => line.split(','));
+        const headers = rows.shift();
+        const tbody = document.querySelector('#customers tbody');
+
+        for (const row of rows) {
+          if (!row.length || row.every(value => value.trim() === '')) continue;
+          const tr = document.createElement('tr');
+          row.forEach(value => {
+            const td = document.createElement('td');
+            td.textContent = value.trim();
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        }
+
+        document.querySelector('#status').remove();
+        document.querySelector('#customers').hidden = false;
+      })
+      .catch(error => {
+        const status = document.querySelector('#status');
+        status.textContent = error.message;
+        status.className = 'error';
+      });
+  </script>
+</body>
+</html>
