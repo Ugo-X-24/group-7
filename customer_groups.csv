@@ -1,0 +1,9 @@
+customer_id,orders,total_spent,days_since_last_order,group
+Ada,5,1300,8,VIP
+Bola,1,40,3,New
+Aiden,2,550,8,VIP
+Becka,2,550,8,VIP
+Chidi,2,140,268,Lost
+Dayo,1,20,0,New
+Emeka,5,175,13,Regular
+Femi,1,150,545,Lost
